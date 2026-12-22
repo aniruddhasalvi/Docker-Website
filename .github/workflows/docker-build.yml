@@ -1,10 +1,4 @@
-- name: Docker Build Check
-  run: |
-    docker run -d --name website-test -p 808:80 docker-website:test
-    sleep 5
-    curl --fail http://localhost:808
-    docker stop website-test
-    docker rm website-test
+  name: Docker Build Check
 
   on:
   push:
@@ -22,3 +16,11 @@
 
       - name: Build Docker image
         run: docker build -t docker-website:test .
+
+      - name: Test Docker website
+        run: |
+          docker run -d --name website-test -p 808:80 docker-website:test
+          sleep 5
+          curl --fail http://localhost:808
+          docker stop website-test
+          docker rm website-test
