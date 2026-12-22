@@ -1,17 +1,17 @@
-  name: Docker Build Check
+name: Docker Build Check
 
-  on:
+on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
 
-  jobs:
+jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Build Docker image
@@ -19,8 +19,8 @@
 
       - name: Test Docker website
         run: |
-          docker run -d --name website-test -p 808:80 docker-website:test
+          docker run -d --name website-test -p 8080:80 docker-website:test
           sleep 5
-          curl --fail http://localhost:808
+          curl --fail http://localhost:8080
           docker stop website-test
           docker rm website-test
